@@ -167,8 +167,12 @@ jobs:
           mkdir -p dist
           cp "$APK" "dist/WarpGo-${VERSION_NAME}.apk"
           cp version.properties dist/version.properties
+          git archive --format=tar.gz --prefix="WarpGo-${VERSION_NAME}/" \
+            -o "dist/WarpGo-${VERSION_NAME}-source.tar.gz" HEAD
           (cd dist && sha256sum "WarpGo-${VERSION_NAME}.apk" > "WarpGo-${VERSION_NAME}.apk.sha256")
+          (cd dist && sha256sum "WarpGo-${VERSION_NAME}-source.tar.gz" > "WarpGo-${VERSION_NAME}-source.tar.gz.sha256")
           cat "dist/WarpGo-${VERSION_NAME}.apk.sha256"
+          cat "dist/WarpGo-${VERSION_NAME}-source.tar.gz.sha256"
 
       - name: Upload release files
         uses: actions/upload-artifact@v4
@@ -219,6 +223,8 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             "dist/WarpGo-${VERSION_NAME}.apk" \
             "dist/WarpGo-${VERSION_NAME}.apk.sha256" \
+            "dist/WarpGo-${VERSION_NAME}-source.tar.gz" \
+            "dist/WarpGo-${VERSION_NAME}-source.tar.gz.sha256" \
             dist/latest.json \
             --title "WarpGo ${VERSION_NAME}" \
             --generate-notes \

@@ -107,7 +107,7 @@ python3 scripts/verify_project.py          # 语言、地理目录、无内置 P
 2. 运行 JVM/Robolectric 测试；
 3. 使用 GitHub Actions Secrets 中的 `SIGNING_KEYSTORE_B64` 和 `SIGNING_PASSWORD` 构建签名 APK；
 4. 将签名证书与 `signing-cert.sha256` 对比；
-5. 把 `WarpGo-<version>.apk`、`WarpGo-<version>.apk.sha256` 和 `latest.json` 上传到 GitHub Release。
+5. 把 `WarpGo-<version>.apk`、`WarpGo-<version>.apk.sha256`、`WarpGo-<version>-source.tar.gz`、`WarpGo-<version>-source.tar.gz.sha256` 和 `latest.json` 上传到 GitHub Release。源码归档由发布标签对应的 Git 跟踪文件生成。
 
 签名私钥和密码必须保存在仓库之外。创建密钥：
 

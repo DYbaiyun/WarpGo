@@ -13,6 +13,7 @@
 | 签名 Release 构建 | `./gradlew assembleRelease` 成功（0.1.0 / 1） |
 | GitHub Actions 私有仓库验证 | [run 52089777997](https://github.com/DYbaiyun/WarpGo/actions/runs/52089777997) 成功：Go core 从源码经 gomobile 构建 AAR，Gradle 单元测试任务通过，APK 签名证书与 `signing-cert.sha256` 一致；签名 APK SHA-256 为 `5181ceba…d28b601`；未打标签，Release job 按预期跳过 |
 | APK 签名验证 | APK Signature Scheme v2 有效；证书 SHA-256 `defb8cf2…04f8` |
+| GitHub Release v0.1.0 | [tag workflow run 52093537236](https://github.com/DYbaiyun/WarpGo/actions/runs/52093537236) 成功；Release 资产含 APK、APK SHA256、源码归档、源码 SHA256 和 `latest.json`；仓库已公开 |
 | 真机 / 模拟器 WARP 流量测试 | **未执行**（无可用设备/模拟器；CI `TunnelTest` 已更新并编译） |
 | 真实第三方 Provider 切换/状态/延迟 | **未执行**（未提供真实 Provider API） |
 
@@ -84,7 +85,9 @@ python3 scripts/verify_project.py
 ```text
 file:    WarpGo-0.1.0.apk
 size:    31,041,516 bytes
-sha256:  7cc16b2c8982e2fc3a68e1ed689e9ae6d9fea0120fd14f99af1894c86cce22a4
+sha256:  5c06834a4d60ddc2398c3b0591ca3271941aa455e6b3eb30a42d13fc44d497bd
+source:  WarpGo-0.1.0-source.tar.gz
+source_sha256: 3423e8896eee7447dd1d45f9fe5fd57bc58fb8c0a438de61e1de02e6de9bc9bc
 signer:  CN=WarpGo, OU=Mobile, O=DYbaiyun, L=Local, ST=Local, C=CN
 cert:    defb8cf2e469d6559b22cac601be34098961236a8880ec2284814edad5c704f8
 schemes: APK Signature Scheme v2 = true

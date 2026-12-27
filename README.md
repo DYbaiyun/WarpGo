@@ -107,7 +107,7 @@ GitHub Actions builds and signs releases when a tag matching `v*` is pushed. The
 2. runs the JVM/Robolectric suite;
 3. builds a release APK using `SIGNING_KEYSTORE_B64` and `SIGNING_PASSWORD` from GitHub Actions secrets;
 4. verifies the signing certificate against `signing-cert.sha256`;
-5. uploads `WarpGo-<version>.apk`, `WarpGo-<version>.apk.sha256`, and `latest.json` to the GitHub Release.
+5. uploads `WarpGo-<version>.apk`, `WarpGo-<version>.apk.sha256`, `WarpGo-<version>-source.tar.gz`, `WarpGo-<version>-source.tar.gz.sha256`, and `latest.json` to the GitHub Release. The source archive is generated from the tracked files at the release tag.
 
 The signing private key and its password must remain outside the repository. To create one:
 

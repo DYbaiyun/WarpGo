@@ -1,6 +1,6 @@
 # WarpGo 0.1.0 — 最终验收报告
 
-产物：`../WarpGo-release/v0.1.0/WarpGo-0.1.0.apk`（已签名 Release，SHA-256 `7cc16b2c8982e2fc3a68e1ed689e9ae6d9fea0120fd14f99af1894c86cce22a4`）。基线备份与初始提交在升级前已完成：`951db2a chore: import WarpGo v1.0.6 baseline`，原始 APK 与源码归档保存在 `../backups/`。
+产物：GitHub Release [v0.1.0](https://github.com/DYbaiyun/WarpGo/releases/tag/v0.1.0)（公开仓库；本地副本 `../WarpGo-release/v0.1.0/WarpGo-0.1.0.apk`，SHA-256 `5c06834a4d60ddc2398c3b0591ca3271941aa455e6b3eb30a42d13fc44d497bd`）。基线备份与初始提交在升级前已完成：`951db2a chore: import WarpGo v1.0.6 baseline`，原始 APK 与源码归档保存在 `../backups/`。
 
 ## A. 已完成
 
@@ -35,6 +35,7 @@
 | Debug 仪器测试源码编译 | `compileDebugAndroidTestKotlin` BUILD SUCCESSFUL（更新后的 `TunnelTest`，未在设备执行） |
 | Release 构建 | `assembleRelease` BUILD SUCCESSFUL；versionName 0.1.0 / versionCode 1；APK Signature Scheme v2 验证通过；证书匹配 `signing-cert.sha256` |
 | GitHub Actions 私有仓库签名构建 | [run 52089777997](https://github.com/DYbaiyun/WarpGo/actions/runs/52089777997) 的 `workflow_dispatch` 成功：Go core 自源码构建，测试任务通过，签名证书校验通过；按预期没有创建 Release |
+| GitHub Release v0.1.0 | [tag workflow run 52093537236](https://github.com/DYbaiyun/WarpGo/actions/runs/52093537236) 成功；公开仓库已生成 Release；APK、APK SHA256、源码归档、源码 SHA256 和 `latest.json` 已下载并校验 |
 | 35 个 JVM/Robolectric 测试 | 0 failure / 0 error |
 
 **注意**：Robolectric native graphics 提供的是真实 Android View 树的 Skia 绘制结果，但不是整机系统环境；不能替代真机/模拟器上的 WARP 端到端流量验证。
@@ -55,7 +56,7 @@
 | 真机上 WARP 各模式连接与切换动画表现 | **未验证**（代码路径保留，Go 核心未改） |
 | 真机 8,000 节点全量 UI 压力测试 | 仅验证 8,000 节点导入/仓库；列表已用 RecyclerView + 懒展开，但未在设备上以 8,000 条真实数据压测 |
 | 第三方节点切换真实结果 | 受 C 节阻塞 |
-| 0.1.x 自更新发布通道 | 已改为本仓库（DYbaiyun/WarpGo）的 Release 与 `latest.json`；首次公开发布前，私有仓库的更新资产无法被未认证客户端读取 |
+| 0.1.x 自更新发布通道 | 已改为公开仓库（DYbaiyun/WarpGo）的 Release 与 `latest.json`；v0.1.0 已发布 |
 | 无限限制模式 | 基线源码/APK 均不存在此功能；按用户“无限限制模式指的是你的预设模式，不用管”不处理 |
 | 真实第三方 Provider 账号页面 | 未实现；当前 UI 仅导入文件与展示“未接入 live adapter”，接入真实服务时再补账号管理 |
 | 8,000+ 实际在线节点覆盖 160+ 国家 | 未达到，且不得以地理目录冒充；属于 C 节 |
@@ -80,7 +81,7 @@
 | 软件在目标设备上正常运行 | **未验证**（仅有构建与 Robolectric 结果） |
 | 图标改为第三张图片 | 已完成：adaptive + legacy PNG + 应用内 logo 均由第三张图生成 |
 | 第一版功能真实保留、不是独立演示页 | 是：同一 Android 工程、同一包名、同一 Go 核心、Original `WarpManager`/`WarpVpnService`，新 UI 直接调用真实业务层 |
-| 备份 + Git 提交 | 基线提交 `951db2a`；基线 APK/源码 tar 在 `../backups/`；0.1.0 已推送到私有仓库 `DYbaiyun/WarpGo` 的 `main`，Actions 签名构建已通过；公开与 Release 仍待确认 |
+| 备份 + Git 提交 | 基线提交 `951db2a`；基线 APK/源码 tar 在 `../backups/`；`DYbaiyun/WarpGo` 已公开，`main` 已推送，v0.1.0 Release 与源码归档已发布 |
 
 ## F. 完成剩余项的最短路径
 
