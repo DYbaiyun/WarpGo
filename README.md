@@ -1,6 +1,6 @@
 # WarpGo
 
-[英文](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
 WarpGo is an Android client for Cloudflare WARP. It combines a native Kotlin Android UI with a Go tunnel core (built with gomobile). It supports Cloudflare's WireGuard and MASQUE HTTPS paths, including Auto probing and diagnostics.
 

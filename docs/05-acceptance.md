@@ -34,6 +34,7 @@
 | Go 核心测试 | `go test ./...` 通过（WireGuard/MASQUE 核心未改） |
 | Debug 仪器测试源码编译 | `compileDebugAndroidTestKotlin` BUILD SUCCESSFUL（更新后的 `TunnelTest`，未在设备执行） |
 | Release 构建 | `assembleRelease` BUILD SUCCESSFUL；versionName 0.1.0 / versionCode 1；APK Signature Scheme v2 验证通过；证书匹配 `signing-cert.sha256` |
+| GitHub Actions 私有仓库签名构建 | [run 52089777997](https://github.com/DYbaiyun/WarpGo/actions/runs/52089777997) 的 `workflow_dispatch` 成功：Go core 自源码构建，测试任务通过，签名证书校验通过；按预期没有创建 Release |
 | 35 个 JVM/Robolectric 测试 | 0 failure / 0 error |
 
 **注意**：Robolectric native graphics 提供的是真实 Android View 树的 Skia 绘制结果，但不是整机系统环境；不能替代真机/模拟器上的 WARP 端到端流量验证。
@@ -79,7 +80,7 @@
 | 软件在目标设备上正常运行 | **未验证**（仅有构建与 Robolectric 结果） |
 | 图标改为第三张图片 | 已完成：adaptive + legacy PNG + 应用内 logo 均由第三张图生成 |
 | 第一版功能真实保留、不是独立演示页 | 是：同一 Android 工程、同一包名、同一 Go 核心、Original `WarpManager`/`WarpVpnService`，新 UI 直接调用真实业务层 |
-| 备份 + Git 提交 | 基线提交 `951db2a`；基线 APK/源码 tar 在 `../backups/`；0.1.0 已在本机 Git 提交，后续将先推送私有仓库 |
+| 备份 + Git 提交 | 基线提交 `951db2a`；基线 APK/源码 tar 在 `../backups/`；0.1.0 已推送到私有仓库 `DYbaiyun/WarpGo` 的 `main`，Actions 签名构建已通过；公开与 Release 仍待确认 |
 
 ## F. 完成剩余项的最短路径
 

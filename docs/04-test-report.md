@@ -11,6 +11,7 @@
 | Go 核心测试（在 Go 构建检查步骤中执行） | `go test ./...` 通过（WireGuard/MASQUE 核心未改） |
 | Debug Android 仪器测试源码编译 | `compileDebugAndroidTestKotlin` 成功 |
 | 签名 Release 构建 | `./gradlew assembleRelease` 成功（0.1.0 / 1） |
+| GitHub Actions 私有仓库验证 | [run 52089777997](https://github.com/DYbaiyun/WarpGo/actions/runs/52089777997) 成功：Go core 从源码经 gomobile 构建 AAR，Gradle 单元测试任务通过，APK 签名证书与 `signing-cert.sha256` 一致；签名 APK SHA-256 为 `5181ceba…d28b601`；未打标签，Release job 按预期跳过 |
 | APK 签名验证 | APK Signature Scheme v2 有效；证书 SHA-256 `defb8cf2…04f8` |
 | 真机 / 模拟器 WARP 流量测试 | **未执行**（无可用设备/模拟器；CI `TunnelTest` 已更新并编译） |
 | 真实第三方 Provider 切换/状态/延迟 | **未执行**（未提供真实 Provider API） |
