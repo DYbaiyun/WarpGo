@@ -1,0 +1,26 @@
+{
+  "schema": "warpgo.nodes.v1",
+  "provider": {
+    "id": "replace-provider-id",
+    "name": "Replace Provider Name"
+  },
+  "nodes": [
+    {
+      "id": "replace-node-id",
+      "name": "Replace Node Name",
+      "countryCode": "JP",
+      "regionCode": "JP-13",
+      "regionName": "Tokyo",
+      "city": "Tokyo",
+      "protocol": "wireguard",
+      "endpoint": "replace-host.provider.example:51820",
+      "backupNodeIds": ["replace-backup-id"],
+      "config": {
+        "privateKey": "REPLACE_WITH_AUTHORIZED_PROVIDER_CONFIG",
+        "peerPublicKey": "REPLACE_WITH_AUTHORIZED_PROVIDER_CONFIG",
+        "addressV4": "REPLACE_WITH_PROVIDER_ASSIGNED_ADDRESS"
+      },
+      "authToken": "REPLACE_WITH_AUTHORIZED_PROVIDER_TOKEN"
+    }
+  ]
+}

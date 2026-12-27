@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="warp_orange">#FF9C4A</color>
+    <color name="ic_launcher_background">#146FFC</color>
+
+    <!-- Dark Liquid Glass palette: separate material system, not an inversion -->
+    <color name="bg_top">#04070D</color>
+    <color name="bg_mid">#0A101A</color>
+    <color name="bg_bottom">#111C2B</color>
+    <color name="bg_glow_a">#1B3A6A</color>
+    <color name="bg_glow_b">#123F46</color>
+    <color name="text_primary">#F4F8FF</color>
+    <color name="text_secondary">#A6B5C8</color>
+    <color name="text_tertiary">#71839B</color>
+    <color name="accent">#77B4FF</color>
+    <color name="accent_strong">#4B95FF</color>
+    <color name="accent_soft">#1B2E4C</color>
+    <color name="accent_on">#05101F</color>
+    <color name="glass_fill_top">#99182333</color>
+    <color name="glass_fill_bottom">#5C111B28</color>
+    <color name="glass_stroke">#3DFFFFFF</color>
+    <color name="glass_stroke_soft">#20FFFFFF</color>
+    <color name="glass_highlight">#40FFFFFF</color>
+    <color name="nav_fill">#B80C131E</color>
+    <color name="nav_selected">#3D3B6CB0</color>
+    <color name="card_shadow">#000000</color>
+    <color name="success">#50DDA0</color>
+    <color name="success_soft">#153B2F</color>
+    <color name="warning">#FFB45C</color>
+    <color name="warning_soft">#3E2A11</color>
+    <color name="danger">#FF8585</color>
+    <color name="danger_soft">#431F26</color>
+    <color name="island_fill_top">#1A2638</color>
+    <color name="island_fill_bottom">#03060A</color>
+    <color name="island_stroke">#40FFFFFF</color>
+    <color name="island_text">#F5FAFF</color>
+    <color name="island_text_dim">#ADBDD3</color>
+    <color name="divider">#22FFFFFF</color>
+    <color name="primary_grad_start">#82BEFF</color>
+    <color name="primary_grad_end">#4C96FF</color>
+    <color name="chip_selected_fill">#26456E</color>
+    <color name="chip_selected_text">#B6D6FF</color>
+    <color name="orb_start">#68B2FF</color>
+    <color name="orb_end">#2D6EEB</color>
+    <color name="orb_halo">#4D4D95FF</color>
+    <color name="orb_inner">#26FFFFFF</color>
+    <color name="input_hint">#8192A9</color>
+    <color name="ripple">#38FFFFFF</color>
+</resources>

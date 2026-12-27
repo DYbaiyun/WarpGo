@@ -24,3 +24,9 @@ build/
 app/build/
 local.properties
 secrets.env
+
+# local release credential material (never commit)
+signing/
+*.p12
+*.jks
+secrets*.env

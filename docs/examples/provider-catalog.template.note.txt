@@ -1,0 +1,8 @@
+This template documents the file shape only.
+
+Every host, ID, key, token and address in this file is a placeholder.
+It is NOT a real provider catalog, is NOT bundled in the APK, and must not
+be loaded expecting a working connection.
+
+A live provider also needs a NodeProviderAdapter implementation with its
+real API, authentication, status and tunnel code.

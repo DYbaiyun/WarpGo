@@ -5,8 +5,8 @@ plugins {
 
 // CI passes the run number so every build outranks the last one: the in-app
 // updater installs anything with a higher versionCode.
-val ciVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
-val ciVersionName = System.getenv("VERSION_NAME") ?: "1.0.$ciVersionCode"
+val ciVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 2_000_000
+val ciVersionName = System.getenv("VERSION_NAME") ?: "2.0.0"
 val ksPath: String? = System.getenv("SIGNING_KEYSTORE")
 val ksPass: String? = System.getenv("SIGNING_PASSWORD")
 
@@ -57,8 +57,11 @@ android {
         jvmTarget = "17"
     }
     buildFeatures {
-        viewBinding = true
         buildConfig = true
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
     }
     lint {
         abortOnError = false
@@ -74,8 +77,16 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("androidx.fragment:fragment-ktx:1.8.2")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
 
     androidTestImplementation("androidx.test:core:1.6.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+    testImplementation("org.mockito:mockito-core:5.12.0")
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.test:core:1.6.1")
 }

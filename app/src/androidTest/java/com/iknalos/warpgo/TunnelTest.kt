@@ -4,11 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.ParcelFileDescriptor
-import android.widget.Button
-import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.iknalos.warpgo.core.TunnelController
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -23,10 +22,12 @@ import java.io.File
  * real data there, and both tunnel types must carry the device's own traffic.
  * A release is only published when these pass, so WireGuard can't silently break.
  * ci/device-test.sh grants VPN permission first (appops ACTIVATE_VPN).
+ *
+ * The 2.0 UI is native/programmatic; these tests exercise the same controller
+ * methods the Home/Network screens call, then capture a real-device screenshot.
  */
 @RunWith(AndroidJUnit4::class)
 class TunnelTest {
-
     @get:Rule
     val name = TestName()
 
@@ -38,11 +39,13 @@ class TunnelTest {
     fun freshSettings() {
         ctx.getSharedPreferences("ui", Context.MODE_PRIVATE).edit().clear().commit()
         ctx.getSharedPreferences("auto_memory", Context.MODE_PRIVATE).edit().clear().commit()
+        TunnelController.resetForTests()
     }
 
     @After
     fun tearDown() {
-        WarpManager.stats().takeIf { it.running }?.let {
+        runCatching { TunnelController.disconnect(ctx) }
+        runCatching {
             com.iknalos.warpgo.warpcore.Warpcore.stop()
             ctx.stopService(Intent(ctx, WarpVpnService::class.java))
         }
@@ -70,17 +73,18 @@ class TunnelTest {
     fun masqueCarriesTheDevicesTraffic() = carriesTraffic(Mode.MASQUE_H3)
 
     @Test
-    fun autoConnectsFromTheScreen() {
+    fun autoConnectsFromHome() {
         ActivityScenario.launch(MainActivity::class.java).use { sc ->
-            sc.onActivity { it.findViewById<Button>(R.id.toggleButton).performClick() }
+            sc.onActivity { it.toggleTunnel() }
             waitFor(60_000, "Auto to connect") { WarpManager.stats().running }
             shell("ping -c 3 -W 3 one.one.one.one")
             waitFor(15_000, "data through the tunnel") { WarpManager.stats().rx > 0 }
-            Thread.sleep(1_500) // the screen refreshes once a second
+            waitFor(10_000, "controller to report connected") {
+                TunnelController.snapshot.phase == TunnelController.Phase.CONNECTED
+            }
+            Thread.sleep(1_500)
             screenshot("auto-connected")
-            val status = textOf(sc, R.id.statusText)
-            assertTrue("status after Auto: $status", status.startsWith("Connected"))
-            sc.onActivity { it.findViewById<Button>(R.id.toggleButton).performClick() }
+            sc.onActivity { it.toggleTunnel() }
             waitFor(10_000, "Disconnect") { !WarpManager.stats().running }
         }
     }
@@ -88,12 +92,17 @@ class TunnelTest {
     @Test
     fun testEveryOptionScreen() {
         ActivityScenario.launch(MainActivity::class.java).use { sc ->
-            sc.onActivity { it.findViewById<Button>(R.id.testAllButton).performClick() }
-            waitFor(90_000, "all tests to finish") {
-                textOf(sc, R.id.resultsText).lines().count { it.startsWith("✓") || it.startsWith("✗") } == Mode.entries.size
+            sc.onActivity { it.showPage(2) }
+            assertTrue("controller refused to start the probe suite", TunnelController.startAllTests(ctx))
+            waitFor(120_000, "all tests to finish") {
+                !TunnelController.snapshot.testing && TunnelController.snapshot.outcomes.size == Mode.entries.size
             }
             Thread.sleep(500)
             screenshot("test-every-option")
+            assertTrue(
+                "no route passed real data:\n" + TunnelController.snapshot.outcomes.joinToString("\n") { "${it.mode.id}: ${it.ok} ${it.detail}" },
+                TunnelController.snapshot.outcomes.any { it.ok },
+            )
         }
     }
 
@@ -120,12 +129,6 @@ class TunnelTest {
     private fun screenshot(file: String) {
         val bmp = inst.uiAutomation.takeScreenshot() ?: return
         File(out, "$file.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-    }
-
-    private fun textOf(sc: ActivityScenario<MainActivity>, id: Int): String {
-        var text = ""
-        sc.onActivity { text = it.findViewById<TextView>(id).text.toString() }
-        return text
     }
 
     private fun waitFor(ms: Long, what: String, cond: () -> Boolean) {

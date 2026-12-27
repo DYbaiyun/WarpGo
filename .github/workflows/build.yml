@@ -78,8 +78,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       # monotonic per run: the in-app updater installs anything with a higher number
-      VERSION_CODE: ${{ github.run_number }}
-      VERSION_NAME: 1.0.${{ github.run_number }}
+      VERSION_CODE: ${{ 2000000 + github.run_number }}
+      VERSION_NAME: 2.0.${{ github.run_number }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -216,8 +216,9 @@ jobs:
         run: |
           SHA=$(sha256sum dist/WarpGo.apk | cut -d' ' -f1)
           NOTES=$(printf '%s\n' "$MSG" | head -n1)
-          jq -n --argjson build "$N" --arg version "1.0.$N" --arg sha "$SHA" \
-            --arg apk "https://github.com/$REPO/releases/download/v1.0.$N/WarpGo.apk" \
+          BUILD=$((2000000 + N))
+          jq -n --argjson build "$BUILD" --arg version "2.0.$N" --arg sha "$SHA" \
+            --arg apk "https://github.com/$REPO/releases/download/v2.0.$N/WarpGo.apk" \
             --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg notes "$NOTES" \
             '{build: $build, version: $version, apk: $apk, sha256: $sha, date: $date, notes: $notes}' > dist/latest.json
           cat dist/latest.json
@@ -227,6 +228,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           N: ${{ github.run_number }}
         run: |
-          gh release create "v1.0.$N" dist/WarpGo.apk dist/latest.json -R "$GITHUB_REPOSITORY" --latest \
-            --title "WarpGo 1.0.$N" \
+          gh release create "v2.0.$N" dist/WarpGo.apk dist/latest.json -R "$GITHUB_REPOSITORY" --latest \
+            --title "WarpGo 2.0.$N" \
             --notes "Install WarpGo.apk on your Android phone. Installed copies update themselves: WarpGo shows Update available. Built from $GITHUB_SHA."
