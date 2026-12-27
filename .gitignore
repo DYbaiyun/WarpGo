@@ -30,3 +30,15 @@ signing/
 *.p12
 *.jks
 secrets*.env
+
+# generic credential / signing material (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+*.b64
+keystore.properties
+google-services.json

@@ -30,7 +30,7 @@ data class UpdateInfo(
  * installs it over this app when it's signed with the same key.
  */
 object Updater {
-    const val REPO = "iknalos/WarpGo"
+    const val REPO = "DYbaiyun/WarpGo"
     private const val LATEST_URL = "https://github.com/$REPO/releases/latest/download/latest.json"
     private const val APK_PREFIX = "https://github.com/$REPO/releases/download/"
 

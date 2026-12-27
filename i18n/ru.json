@@ -209,7 +209,7 @@
   "settings_language_title": "Выберите язык",
   "settings_theme_title": "Выбрать тему",
   "settings_about_title": "О WarpGo",
-  "settings_about_body": "WarpGo 2.0 сохраняет исходные туннели Cloudflare WARP и добавляет отдельный, готовый к использованию глобальный каталог узлов.",
+  "settings_about_body": "WarpGo сохраняет исходные туннели Cloudflare WARP и добавляет отдельный, готовый к использованию глобальный каталог узлов.",
   "settings_about_geo": "Названия стран, регионов и городов происходят от GeoNames (CC BY 4.0). Они описывают места, а не VPN-серверы.",
   "settings_about_core": "Движки WireGuard и MASQUE из версии 1.0.6 сохранены. Трафик не моделируется.",
   "settings_about_version": "Версия %1$s (%2$d)",

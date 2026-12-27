@@ -211,7 +211,7 @@
     <string name="settings_language_title">Kies taal</string>
     <string name="settings_theme_title">Kies thema</string>
     <string name="settings_about_title">Over WarpGo</string>
-    <string name="settings_about_body">WarpGo 2.0 behoudt de originele Cloudflare WARP-tunnels en voegt een afzonderlijke, provider-ready globale knooppuntcatalogus toe.</string>
+    <string name="settings_about_body">WarpGo behoudt de originele Cloudflare WARP-tunnels en voegt een afzonderlijke, provider-ready globale knooppuntcatalogus toe.</string>
     <string name="settings_about_geo">Land-, regio- en plaatsnamen komen van GeoNames (CC BY 4.0). Ze beschrijven plaatsen, geen VPN-servers.</string>
     <string name="settings_about_core">De WireGuard- en MASQUE-engines uit versie 1.0.6 blijven behouden. Er wordt geen dataverkeer gesimuleerd.</string>
     <string name="settings_about_version">Versie %1$s (%2$d)</string>

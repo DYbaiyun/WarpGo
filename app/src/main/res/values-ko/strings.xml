@@ -211,7 +211,7 @@
     <string name="settings_language_title">언어를 선택하세요</string>
     <string name="settings_theme_title">테마 선택</string>
     <string name="settings_about_title">WarpGo 소개</string>
-    <string name="settings_about_body">WarpGo 2.0은 원래 Cloudflare WARP 터널을 유지하고 별도의 공급자 지원 글로벌 노드 카탈로그를 추가합니다.</string>
+    <string name="settings_about_body">WarpGo은 원래 Cloudflare WARP 터널을 유지하고 별도의 공급자 지원 글로벌 노드 카탈로그를 추가합니다.</string>
     <string name="settings_about_geo">국가, 지역, 도시 이름은 GeoNames(CC BY 4.0)에서 유래합니다. VPN 서버가 아닌 장소를 설명합니다.</string>
     <string name="settings_about_core">WireGuard 및 MASQUE 엔진은 1.0.6 버전 그대로 유지됩니다. 트래픽을 시뮬레이션하지 않습니다.</string>
     <string name="settings_about_version">버전 %1$s (%2$d)</string>

@@ -95,6 +95,32 @@ def main() -> int:
         if not (ROOT / path).exists():
             errors.append(f"missing required source: {path}")
 
+    version_file = ROOT / "version.properties"
+    if not version_file.exists():
+        errors.append("missing version.properties")
+    else:
+        version_data = dict(
+            line.split("=", 1) for line in version_file.read_text().splitlines() if "=" in line
+        )
+        version_name = version_data.get("versionName", "")
+        version_code = version_data.get("versionCode", "")
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version_name):
+            errors.append(f"invalid versionName: {version_name!r}")
+        if not version_code.isdigit() or int(version_code) < 1:
+            errors.append(f"invalid versionCode: {version_code!r}")
+    if not (ROOT / "LICENSE").exists() or "MIT License" not in (ROOT / "LICENSE").read_text():
+        errors.append("missing MIT LICENSE")
+    for readme, required_text in [
+        ("README.md", "not affiliated"),
+        ("README.zh-CN.md", "没有关联"),
+    ]:
+        if not (ROOT / readme).exists() or required_text not in (ROOT / readme).read_text():
+            errors.append(f"{readme} missing the unofficial-client disclaimer")
+    cert_file = ROOT / "signing-cert.sha256"
+    if not cert_file.exists() or not re.fullmatch(r"[0-9a-f]{64}", cert_file.read_text().strip()):
+        errors.append("signing-cert.sha256 is not a valid SHA-256 fingerprint")
+
+    print(f"version: {version_name} / {version_code}")
     print(f"locales: {translations + 1} (base + {translations} translations)")
     print(f"UI strings per locale: {len(base)}")
     print(f"geography: {len(countries)} countries / {regions} regions / {cities} cities")

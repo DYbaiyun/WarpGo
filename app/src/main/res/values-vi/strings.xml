@@ -211,7 +211,7 @@
     <string name="settings_language_title">Chọn ngôn ngữ</string>
     <string name="settings_theme_title">Chọn chủ đề</string>
     <string name="settings_about_title">Giới thiệu về WarpGo</string>
-    <string name="settings_about_body">WarpGo 2.0 giữ lại các đường hầm Cloudflare WARP ban đầu và thêm một danh mục nút toàn cầu riêng biệt, sẵn sàng cho nhà cung cấp.</string>
+    <string name="settings_about_body">WarpGo giữ lại các đường hầm Cloudflare WARP ban đầu và thêm một danh mục nút toàn cầu riêng biệt, sẵn sàng cho nhà cung cấp.</string>
     <string name="settings_about_geo">Tên quốc gia, vùng và thành phố bắt nguồn từ GeoNames (CC BY 4.0). Họ mô tả các địa điểm chứ không phải máy chủ VPN.</string>
     <string name="settings_about_core">Các engine WireGuard và MASQUE từ phiên bản 1.0.6 được giữ nguyên. Không mô phỏng lưu lượng.</string>
     <string name="settings_about_version">Phiên bản %1$s (%2$d)</string>

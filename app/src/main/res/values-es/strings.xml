@@ -211,7 +211,7 @@
     <string name="settings_language_title">Elige idioma</string>
     <string name="settings_theme_title">Elige tema</string>
     <string name="settings_about_title">Acerca de WarpGo</string>
-    <string name="settings_about_body">WarpGo 2.0 mantiene los túneles Cloudflare WARP originales y agrega un catálogo de nodos global separado y listo para el proveedor.</string>
+    <string name="settings_about_body">WarpGo mantiene los túneles Cloudflare WARP originales y agrega un catálogo de nodos global separado y listo para el proveedor.</string>
     <string name="settings_about_geo">Los nombres de países, regiones y ciudades provienen de GeoNames (CC BY 4.0). Describen lugares, no servidores VPN.</string>
     <string name="settings_about_core">Los motores WireGuard y MASQUE se conservan de la versión 1.0.6. No se simula tráfico.</string>
     <string name="settings_about_version">Versión %1$s (%2$d)</string>

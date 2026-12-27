@@ -209,7 +209,7 @@
   "settings_language_title": "Pilih bahasa",
   "settings_theme_title": "Pilih tema",
   "settings_about_title": "Tentang WarpGo",
-  "settings_about_body": "WarpGo 2.0 mempertahankan terowongan Cloudflare WARP asli dan menambahkan katalog node global terpisah yang siap untuk penyedia.",
+  "settings_about_body": "WarpGo mempertahankan terowongan Cloudflare WARP asli dan menambahkan katalog node global terpisah yang siap untuk penyedia.",
   "settings_about_geo": "Nama negara, wilayah dan kota berasal dari GeoNames (CC BY 4.0). Mereka menggambarkan tempat, bukan server VPN.",
   "settings_about_core": "Engine WireGuard dan MASQUE dipertahankan dari versi 1.0.6. Tidak ada trafik yang disimulasikan.",
   "settings_about_version": "Versi %1$s (%2$d)",

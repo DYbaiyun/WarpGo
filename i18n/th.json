@@ -209,7 +209,7 @@
   "settings_language_title": "เลือกภาษา",
   "settings_theme_title": "เลือกธีม",
   "settings_about_title": "เกี่ยวกับ WarpGo",
-  "settings_about_body": "WarpGo 2.0 เก็บ Cloudflare WARP tunnels เดิมไว้ และเพิ่มแค็ตตาล็อกโหนดโกลบอลที่แยกจากกันและพร้อมสำหรับผู้ให้บริการ",
+  "settings_about_body": "WarpGo เก็บ Cloudflare WARP tunnels เดิมไว้ และเพิ่มแค็ตตาล็อกโหนดโกลบอลที่แยกจากกันและพร้อมสำหรับผู้ให้บริการ",
   "settings_about_geo": "ชื่อประเทศ ภูมิภาค และเมืองมาจาก GeoNames (CC BY 4.0) พวกเขาอธิบายสถานที่ ไม่ใช่เซิร์ฟเวอร์ VPN",
   "settings_about_core": "เอนจิน WireGuard และ MASQUE ถูกเก็บรักษาจากเวอร์ชัน 1.0.6 ไม่มีการจำลองปริมาณการรับส่งข้อมูล",
   "settings_about_version": "เวอร์ชัน %1$s (%2$d)",

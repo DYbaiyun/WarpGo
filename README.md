@@ -1,84 +1,138 @@
-# WarpGo 2.0
+# WarpGo
 
-WarpGo is an Android client for **Cloudflare WARP**, now upgraded to a four-page Liquid Glass app with a real geographic catalog and a provider-ready node architecture. The original WARP tunnel core is preserved: WireGuard (4500 / 2408 / 500 / 1701), MASQUE HTTP/3, MASQUE HTTP/2, Auto with real data probes, route tests, account reset, logs, and in-app updates.
+[英文](README.md) · [简体中文](README.zh-CN.md)
 
-> **What is real in this release**
->
-> - WARP connects through the original Go core (`core/`, `libgojni.so`).
-> - Countries, first-level regions and cities come from GeoNames (252 / 2,798 / 34,313; CC BY 4.0).
-> - **No third-party VPN servers are bundled or invented.** The node page starts at 0 verified nodes until a real provider catalog is imported.
-> - Real provider node switching requires a live `NodeProviderAdapter` (service URL, auth, protocol). The interface, repository, encrypted credential vault, switcher, backup relationships and failover path are implemented and tested; the live provider is the remaining integration boundary. See [docs/06-provider-integration.md](docs/06-provider-integration.md).
-> - Country/city names are geography, not a promise that a server exists there.
+WarpGo is an Android client for Cloudflare WARP. It combines a native Kotlin Android UI with a Go tunnel core (built with gomobile). It supports Cloudflare's WireGuard and MASQUE HTTPS paths, including Auto probing and diagnostics.
 
-## What changed in 2.0
+> **Unofficial client.** WarpGo is not affiliated with, endorsed by, or sponsored by Cloudflare, Inc. Cloudflare, Cloudflare WARP and 1.1.1.1 are trademarks of Cloudflare, Inc. Use of those services is governed by Cloudflare's own terms.
 
-| Area | Delivered |
-|---|---|
-| Navigation | Home, Global nodes, Network & diagnostics, Settings |
-| Visual system | Liquid Glass cards/buttons, soft ambient backdrop, floating glass bottom nav, in-app expandable Dynamic Island, light/dark material systems |
-| Nodes | Real GeoNames tree (country → region → city), lazy expansion, virtual RecyclerView, search over country/region/city/node, filters, sorting by real latency, favorites, backup links, import, node detail sheet |
-| Providers | `NodeProviderAdapter`, `ProviderRegistry`, `NodeRepository`, `CredentialVault` (Android Keystore AES-GCM), `NodeSwitcher` (mutex, no duplicate switch), `HealthChecker` |
-| Internationalization | 18 languages, all 256 UI strings translated, per-app language switching with AppCompat auto-storage, RTL |
-| Theme | Light / Dark / Follow system, persisted, system changes observed via AppCompat |
-| Preserved | WARP accounts, all six WARP routes, Auto probing, Test every option, reset, logs, in-app update, v1.0.6 shortcuts, WG 1701 present in the shipped APK |
-| App identity | New launcher artwork from the supplied third image, adaptive + legacy icons |
-| Version | 2.0.0 (2000000), minSdk 24, target/compileSdk 35 |
+Releases are published on [GitHub Releases](https://github.com/DYbaiyun/WarpGo/releases).
+
+## What is in 0.1.0
+
+- One-tap WARP connection with the original Go core: WireGuard on ports 4500/2408/500/1701, MASQUE HTTPS (HTTP/3 and HTTP/2), and Auto mode with real data probes.
+- Four native pages: Home, Global nodes, Network & diagnostics, Settings.
+- A Liquid Glass UI with light, dark, and follow-system themes, plus an in-app expandable Dynamic Island that follows real tunnel state.
+- 18 localizations with per-app language switching and RTL support.
+- A real GeoNames geography catalog (252 countries, 2,798 first-level regions, 34,313 cities, CC BY 4.0) with search, filters, favorites, lazy expansion, backups, and node details.
+- A provider-ready node architecture: NodeProviderAdapter, encrypted credential vault, repository, switching mutex, health checks, and backup-node relationships.
+- The existing WARP account, Auto, Test every option, reset, logging, shortcuts, and signed in-app update flows.
+
+### What the node catalog does not claim
+
+WARP itself chooses its Cloudflare egress automatically. This project does not bundle third-party VPN servers and does not pretend that a list of countries or cities is a list of working servers.
+
+- The Global nodes page starts with **0 verified third-party nodes**.
+- Imported catalog entries remain **Unverified / Untested** until a real provider verifies them.
+- A live provider adapter (service URL, authentication, protocol, status, latency) is not included. Node switching for third-party servers stays disabled until one is integrated.
+- WarpGo does **not** implement VMess, VLESS, Trojan, Shadowsocks, or a v2ray/Xray engine. A v2rayNG node export is not a WarpGo tunnel profile.
+- Country and city names are geography, not a promise that a server exists there.
 
 ## Architecture
 
 ```
 app/src/main/java/com/iknalos/warpgo/
-├─ MainActivity.kt              # four-page host, insets, nav, VPN permission, update check
-├─ WarpManager.kt               # preserved WARP account/probe/tunnel control
-├─ WarpVpnService.kt            # preserved VpnService / Go fd contract
-├─ core/TunnelController.kt     # UI-facing snapshot + serialised Auto/test operations
-├─ ui/                          # Liquid Glass system, nav, island, Home/Nodes/Network/Settings
-├─ vpn/                         # geo catalog, repository, adapters, vault, switcher, health
-├─ Mode.kt                      # six real WARP routes (incl. the APK's 1701)
-└─ update/Updater.kt            # original signed-update download/install flow
+├─ MainActivity.kt              # four-page host, insets, navigation, VPN permission, update check
+├─ WarpManager.kt               # WARP account, probes, tunnel control
+├─ WarpVpnService.kt            # Android VpnService and Go fd hand-off
+├─ core/TunnelController.kt     # UI snapshot and serialised Auto/test operations
+├─ ui/                          # Liquid Glass components, navigation, island, four screens
+├─ vpn/                         # geography, repository, provider adapters, vault, switcher
+├─ Mode.kt                      # WARP routes
+└─ update/Updater.kt            # SHA-256 checked in-app updates
 app/src/main/assets/geo/geo_catalog.json   # GeoNames-derived geography (no servers)
-core/                            # untouched Go tunnel engine
+core/                            # Go tunnel engine, built into app/libs/warpcore.aar
 ```
 
-More detail: [project audit](docs/01-project-audit.md) · [node architecture](docs/02-node-architecture.md) · [implementation notes](docs/03-implementation.md) · [test report](docs/04-test-report.md) · [acceptance matrix](docs/05-acceptance.md) · [provider integration](docs/06-provider-integration.md).
+More technical notes: [project audit](docs/01-project-audit.md) · [node architecture](docs/02-node-architecture.md) · [implementation](docs/03-implementation.md) · [tests](docs/04-test-report.md) · [acceptance](docs/05-acceptance.md) · [provider integration](docs/06-provider-integration.md).
 
-## Build
+## Requirements and build
 
-Requirements: JDK 17, Android SDK platform 35 and build-tools 35, Gradle 8.9 (wrapper included). Rebuilding the Go core additionally needs Go 1.26+ and Android NDK 27.2; the app can be built with the `warpcore.aar` produced by CI or extracted from the v1.0.6 APK.
+Requirements: JDK 17, Android SDK platform 35 with build-tools 35, Gradle 8.9 (wrapper included), Go 1.26.3, Android NDK 27.2.12479018, and gomobile.
+
+The tunnel AAR is built from source by CI and kept out of Git:
 
 ```bash
-# Put the Go core AAR at app/libs/warpcore.aar
-export WARP_PRIVATE_KEY='...'        # optional pre-registered WARP accounts
-export WARP_ADDRESS_V6='...'
-export WARP_MASQUE_CONFIG='...'
-export SIGNING_KEYSTORE=/path/to/warpgo-v2.p12
+cd core
+go install golang.org/x/mobile/cmd/gomobile golang.org/x/mobile/cmd/gobind
+gomobile init
+
+export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+gomobile bind \
+  -target=android/arm64,android/amd64 \
+  -androidapi 24 \
+  -javapkg com.iknalos.warpgo \
+  -ldflags="-s -w" \
+  -o ../app/libs/warpcore.aar ./warpcore
+cd ..
+
+./gradlew testDebugUnitTest
+./gradlew assembleRelease
+```
+
+Build the release APK with a private keystore (the alias used by this project is `warpgo`):
+
+```bash
+export SIGNING_KEYSTORE=/absolute/path/to/warpgo-release.p12
 export SIGNING_PASSWORD='...'
 ./gradlew assembleRelease
 ```
 
-Local WARP account values belong in an untracked `secrets.env`. Never commit them.
+A local build without `SIGNING_KEYSTORE` falls back to the Android debug signature. Such an APK is for development only.
 
-The project's CI (`.github/workflows/build.yml`) builds the AAR, runs the instrumented tunnel tests on an emulator, verifies the signing certificate and publishes 2.0.x. The expected public certificate is `signing-cert.sha256`; the private key for this local build lives outside the repository at `../WarpGo-release/signing/` in this workspace.
+WARP account values are optional. If `WARP_PRIVATE_KEY`, `WARP_ADDRESS_V6`, and `WARP_MASQUE_CONFIG` are present, they are compiled into BuildConfig and become extractable from the APK. Public builds leave those variables unset and let the app register its own WARP account at runtime. Never commit them.
 
-On **arm64 Linux hosts**, Google's Maven AAPT2 is x86_64. Set a native AAPT2 override, for example `-Pandroid.aapt2FromMavenOverride=/opt/termux-aapt/bin/aapt2` (a wrapper that points at the Termux AAPT2); on x86_64 this is unnecessary.
+On arm64 Linux hosts, Google's Maven AAPT2 is x86_64. Pass a native wrapper, for example `-Pandroid.aapt2FromMavenOverride=/opt/termux-aapt/bin/aapt2`.
+
+Useful checks:
 
 ```bash
-python3 scripts/verify_project.py          # locale completeness, geo counts, no bundled nodes
-./gradlew testDebugUnitTest                 # JVM + Robolectric native-graphics suite
+python3 scripts/verify_project.py          # locales, geography, no bundled provider nodes
+./gradlew testDebugUnitTest                 # JVM + Robolectric tests
 ```
 
-## Tests and limitations
+## Tests and known limits
 
-See [docs/04-test-report.md](docs/04-test-report.md) for exact counts and the boundary between verified and unverified behavior. In short:
+- 35 JVM/Robolectric tests cover locale completeness, parsing, the 8,000-node import path, switching behavior, import/search interaction, language/theme preferences, and native Android view renders.
+- `go test ./...` covers the preserved Go core.
+- The emulator test in `app/src/androidTest/.../TunnelTest.kt` verifies real WARP traffic. It is compiled by the project and needs a device or emulator with a functioning VPN path.
+- The live, third-party provider integration described above has not been shipped.
+- The real device VPN path has not been executed in this development container; see [docs/04-test-report.md](docs/04-test-report.md).
 
-- 35 JVM/Robolectric tests pass, including an 8,000-node import test, AppCompat language/theme checks and native Android layout renders across light/dark, RTL, CJK and an imported-node search.
-- The base WARP Go tests (`go test ./...`) pass during core build.
-- A real device / emulator VPN traffic run is wired in `app/src/androidTest/.../TunnelTest.kt` and CI, but was not executed in this container. The real network path still needs that final device gate.
-- No live third-party provider API was supplied, so real third-party switching/failover and live-node status/latency remain integration work. The UI clearly labels such nodes "Unverified" / "Untested" and disables unsupported switching.
+## Releases and signing
 
-## Credits and licenses
+GitHub Actions builds and signs releases when a tag matching `v*` is pushed. The workflow:
 
-- WarpGo tunnel core and v1.0.6 baseline: [iknalos/WarpGo](https://github.com/iknalos/WarpGo) (MIT).
-- WireGuard: wireguard-go; MASQUE: usque.
-- Geographic data: [GeoNames](https://www.geonames.org/), CC BY 4.0. The app includes attribution in About.
-- Launcher artwork: supplied with the task.
+1. runs Go vet/tests and builds the AAR with gomobile;
+2. runs the JVM/Robolectric suite;
+3. builds a release APK using `SIGNING_KEYSTORE_B64` and `SIGNING_PASSWORD` from GitHub Actions secrets;
+4. verifies the signing certificate against `signing-cert.sha256`;
+5. uploads `WarpGo-<version>.apk`, `WarpGo-<version>.apk.sha256`, and `latest.json` to the GitHub Release.
+
+The signing private key and its password must remain outside the repository. To create one:
+
+```bash
+keytool -genkeypair -v \
+  -storetype PKCS12 \
+  -keystore warpgo-release.p12 \
+  -alias warpgo \
+  -keyalg RSA \
+  -keysize 4096 \
+  -validity 10000
+```
+
+Encode it for the GitHub secret:
+
+```bash
+base64 -w0 warpgo-release.p12 > warpgo-release.p12.b64
+# Then set SIGNING_KEYSTORE_B64 to the contents of warpgo-release.p12.b64
+# and SIGNING_PASSWORD to the keystore password.
+```
+
+The version comes from `version.properties`; a release tag must match its `versionName`. The in-app updater downloads `latest.json` from the latest GitHub release, checks the APK SHA-256, and requires the update to be signed by the same key. Earlier WarpGo builds signed by another key need to be uninstalled before installing 0.1.0; Android does not update across signing keys.
+
+## License
+
+WarpGo is released under the [MIT License](LICENSE). Third-party components and data retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The geography data includes [GeoNames](https://www.geonames.org/) material under CC BY 4.0; attribution is also shown in the app's About page.
+
+The WARP Go core and the original Android client were developed in [iknalos/WarpGo](https://github.com/iknalos/WarpGo). This repository is a later unofficial release, independently maintained, and is not affiliated with Cloudflare.

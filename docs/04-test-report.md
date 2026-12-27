@@ -1,4 +1,4 @@
-# WarpGo 2.0 — 测试与验证报告
+# WarpGo 0.1.0 — 测试与验证报告
 
 执行环境：Linux aarch64 容器，JDK 17，Android SDK 35 / build-tools 35，Gradle 8.9（wrapper），Robolectric 4.18.1（native graphics 1.0.20），无 Android 设备或硬件加速模拟器。
 
@@ -10,8 +10,8 @@
 | JVM + Robolectric 单元/交互/渲染测试 | **35 / 35 通过，0 failure，0 error** |
 | Go 核心测试（在 Go 构建检查步骤中执行） | `go test ./...` 通过（WireGuard/MASQUE 核心未改） |
 | Debug Android 仪器测试源码编译 | `compileDebugAndroidTestKotlin` 成功 |
-| 签名 Release 构建 | `./gradlew assembleRelease` 成功（2.0.0 / 2000000） |
-| APK 签名验证 | v2 签名有效；证书 SHA-256 `3c478827…db4` |
+| 签名 Release 构建 | `./gradlew assembleRelease` 成功（0.1.0 / 1） |
+| APK 签名验证 | APK Signature Scheme v2 有效；证书 SHA-256 `defb8cf2…04f8` |
 | 真机 / 模拟器 WARP 流量测试 | **未执行**（无可用设备/模拟器；CI `TunnelTest` 已更新并编译） |
 | 真实第三方 Provider 切换/状态/延迟 | **未执行**（未提供真实 Provider API） |
 
@@ -69,7 +69,7 @@ python3 scripts/verify_project.py
 
 ## 4. 未运行的真实设备测试
 
-`app/src/androidTest/java/com/iknalos/warpgo/TunnelTest.kt`（CI 由 `ci/device-test.sh` 在 Android 14 模拟器执行）包含：
+`app/src/androidTest/java/com/iknalos/warpgo/TunnelTest.kt`（可配合 `ci/device-test.sh` 在 Android 14 模拟器执行；当前发布 workflow 未执行这一步）包含：
 
 - 六种 WARP 选项逐一做真实 DNS 往返；
 - WireGuard 4500 与 MASQUE H3 通过设备自带 ping 验证流量；
@@ -81,12 +81,12 @@ python3 scripts/verify_project.py
 ## 5. Release 产物校验
 
 ```text
-file:    WarpGo-2.0.0.apk
-size:    31,041,592 bytes
-sha256:  588733eef0f784df3d836b204a7ae264ff8eb8d4f8efe38a10390c9b27b6aa41
-signer:  CN=WarpGo, OU=Mobile, O=WarpGo, L=Local, ST=Local, C=CN
-cert:    3c4788271a2445f54e2f700146d3469d9aeb687cad218984813dabbb0765bdb4
+file:    WarpGo-0.1.0.apk
+size:    31,041,516 bytes
+sha256:  7cc16b2c8982e2fc3a68e1ed689e9ae6d9fea0120fd14f99af1894c86cce22a4
+signer:  CN=WarpGo, OU=Mobile, O=DYbaiyun, L=Local, ST=Local, C=CN
+cert:    defb8cf2e469d6559b22cac601be34098961236a8880ec2284814edad5c704f8
 schemes: APK Signature Scheme v2 = true
 ```
 
-Release 包副本位于仓库外 `../WarpGo-release/WarpGo-2.0.0.apk`；签名私钥与口令位于 `../WarpGo-release/signing/`（未进 Git）。旧的 v1 APK 由另一把私钥签名，无法直接覆盖升级，需要先在设备上卸载 v1。
+Release 包副本位于仓库外 `../WarpGo-release/v0.1.0/WarpGo-0.1.0.apk`；签名私钥与口令位于 `../WarpGo-release/signing/`（未进 Git）。前期内部 2.0.0 测试包和上游 v1 APK 都由另一把私钥签名，需要先在设备上卸载，才能安装 0.1.0。

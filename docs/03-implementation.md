@@ -1,8 +1,8 @@
-# WarpGo 2.0 — 实现说明
+# WarpGo 0.1.0 — 实现说明
 
 ## 1. 保留与迁移映射
 
-| v1.0.6 能力 | v2.0 落点 | 处理方式 |
+| v1.0.6 能力 | 0.1.0 落点 | 处理方式 |
 |---|---|---|
 | WARP 账户注册/使用 | `WarpManager.kt` | 原文件保留；`warp_reg` 键不变；构建期内置账户由被忽略的 `secrets.env` 注入 |
 | Go 隧道、fd 所有权、MTU/DNS/路由 | `core/warpcore/*`、`WarpVpnService.kt` | 未改动；AAR 直接使用 v1.0.6 APK 中同一套 `libgojni.so` 与 Go 绑定类 |
@@ -57,4 +57,4 @@
 - 不新增敏感权限；Manifest 仍只有 INTERNET、ACCESS_NETWORK_STATE、REQUEST_INSTALL_PACKAGES。
 - Node Provider 凭据不写日志、不进节点元数据 JSON、不进 UI。
 - 版本库不含 WARP 内置账户值；本构建通过被忽略的 `secrets.env` 注入，与基线 APK 一致。
-- 构建产物签名：本地 v2 发布密钥存放于 `WarpGo-release/signing/`（仓库外）；`signing-cert.sha256` 只保存公开 SHA-256。
+- 构建产物签名：本地发布密钥存放于 `WarpGo-release/signing/`（仓库外）；`signing-cert.sha256` 只保存公开 SHA-256。

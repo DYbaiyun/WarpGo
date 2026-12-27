@@ -209,7 +209,7 @@
   "settings_language_title": "选择语言",
   "settings_theme_title": "选择主题",
   "settings_about_title": "关于WarpGo",
-  "settings_about_body": "WarpGo 2.0 保留原有 Cloudflare WARP 隧道，并新增独立的、可接入真实提供商的全球节点目录。",
+  "settings_about_body": "WarpGo 保留原有 Cloudflare WARP 隧道，并新增独立的、可接入真实提供商的全球节点目录。",
   "settings_about_geo": "国家、地区和城市名称来自 GeoNames（CC BY 4.0）。它们描述地理地点，并不代表存在可用的 VPN 服务器。",
   "settings_about_core": "WireGuard 与 MASQUE 引擎完整保留自 1.0.6 版，不模拟任何流量。",
   "settings_about_version": "版本 %1$s (%2$d)",

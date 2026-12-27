@@ -1,12 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-// CI passes the run number so every build outranks the last one: the in-app
-// updater installs anything with a higher versionCode.
-val ciVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 2_000_000
-val ciVersionName = System.getenv("VERSION_NAME") ?: "2.0.0"
+// Version is kept in one place so a tag, a local build and a re-release agree.
+// CI may still override it for an explicitly verified release candidate.
+val versionProps = Properties().apply {
+    rootProject.file("version.properties").inputStream().use { load(it) }
+}
+val ciVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull()
+    ?: versionProps.getProperty("versionCode").toInt()
+val ciVersionName = System.getenv("VERSION_NAME")
+    ?: versionProps.getProperty("versionName")
 val ksPath: String? = System.getenv("SIGNING_KEYSTORE")
 val ksPass: String? = System.getenv("SIGNING_PASSWORD")
 

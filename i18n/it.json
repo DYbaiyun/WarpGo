@@ -209,7 +209,7 @@
   "settings_language_title": "Scegli la lingua",
   "settings_theme_title": "Scegli il tema",
   "settings_about_title": "Informazioni su WarpGo",
-  "settings_about_body": "WarpGo 2.0 mantiene i tunnel Cloudflare WARP originali e aggiunge un catalogo di nodi globali separato e pronto per il provider.",
+  "settings_about_body": "WarpGo mantiene i tunnel Cloudflare WARP originali e aggiunge un catalogo di nodi globali separato e pronto per il provider.",
   "settings_about_geo": "I nomi di paesi, regioni e città provengono da GeoNames (CC BY 4.0). Descrivono luoghi, non server VPN.",
   "settings_about_core": "I motori WireGuard e MASQUE della versione 1.0.6 sono preservati. Nessun traffico viene simulato.",
   "settings_about_version": "Versione %1$s (%2$d)",

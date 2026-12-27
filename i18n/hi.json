@@ -209,7 +209,7 @@
   "settings_language_title": "भाषा चुनें",
   "settings_theme_title": "थीम चुनें",
   "settings_about_title": "WarpGo के बारे में",
-  "settings_about_body": "WarpGo 2.0 मूल Cloudflare WARP सुरंगों को रखता है और एक अलग, प्रदाता-तैयार वैश्विक नोड कैटलॉग जोड़ता है।",
+  "settings_about_body": "WarpGo मूल Cloudflare WARP सुरंगों को रखता है और एक अलग, प्रदाता-तैयार वैश्विक नोड कैटलॉग जोड़ता है।",
   "settings_about_geo": "देश, क्षेत्र और शहर के नाम GeoNames (CC BY 4.0) से आते हैं। वे स्थानों का वर्णन करते हैं, वीपीएन सर्वर का नहीं।",
   "settings_about_core": "WireGuard और MASQUE इंजन संस्करण 1.0.6 से संरक्षित हैं। कोई ट्रैफ़िक सिम्युलेट नहीं किया जाता।",
   "settings_about_version": "संस्करण %1$s (%2$d)",

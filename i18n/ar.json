@@ -209,7 +209,7 @@
   "settings_language_title": "اختر اللغة",
   "settings_theme_title": "اختر الموضوع",
   "settings_about_title": "حول WarpGo",
-  "settings_about_body": "يحتفظ WarpGo 2.0 بأنفاق Cloudflare WARP الأصلية، ويضيف دليل عقد عالميًا منفصلًا جاهزًا لمزود الخدمة.",
+  "settings_about_body": "يحتفظ WarpGo بأنفاق Cloudflare WARP الأصلية، ويضيف دليل عقد عالميًا منفصلًا جاهزًا لمزود الخدمة.",
   "settings_about_geo": "أسماء البلدان والمناطق والمدن تأتي من GeoNames (CC BY 4.0). فهي تصف الأماكن، وليس خوادم VPN.",
   "settings_about_core": "يتم الاحتفاظ بمحركي WireGuard و MASQUE من الإصدار 1.0.6. لا تتم محاكاة أي حركة بيانات.",
   "settings_about_version": "الإصدار %1$s (%2$d)",

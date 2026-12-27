@@ -1,6 +1,6 @@
-# WarpGo 2.0 — 最终验收报告
+# WarpGo 0.1.0 — 最终验收报告
 
-产物：`../WarpGo-release/WarpGo-2.0.0.apk`（已签名 Release，SHA-256 `588733eef0f784df3d836b204a7ae264ff8eb8d4f8efe38a10390c9b27b6aa41`）。基线备份与初始提交在升级前已完成：`951db2a chore: import WarpGo v1.0.6 baseline`，原始 APK 与源码归档保存在 `../backups/`。
+产物：`../WarpGo-release/v0.1.0/WarpGo-0.1.0.apk`（已签名 Release，SHA-256 `7cc16b2c8982e2fc3a68e1ed689e9ae6d9fea0120fd14f99af1894c86cce22a4`）。基线备份与初始提交在升级前已完成：`951db2a chore: import WarpGo v1.0.6 baseline`，原始 APK 与源码归档保存在 `../backups/`。
 
 ## A. 已完成
 
@@ -16,7 +16,7 @@
 - 节点切换骨架：互斥锁、主节点失败→备用节点（可由用户开启）、真实结果记录、失败不伪造成功；已用 fake adapter 测试。当前无 live provider 时导入节点明确 `Unverified/Untested` 且禁止切换。
 - 第一版 WARP 功能保留：`WarpManager`、`WarpVpnService`、Go tunnel、WARP 账户、Auto、WireGuard 4500/2408/500/1701、MASQUE H3/H2、Test every option、Reset、日志、更新流程、快捷方式。WARP 核心代码未改动，连接/断开仍走 `VpnService` + `libgojni.so`。
 - 第三张图作为应用图标：自适应图标 foreground/background、旧版 mipmap PNG 与应用内 logo 均由该图生成。
-- 备份、签名与 Git 基线；Gradle wrapper；CI 版本号更新为 2.0.x。
+- 备份、签名与 Git 基线；Gradle wrapper；CI 版本号从 `version.properties` 读取（0.1.x）。
 - 35 个自动化测试（含 12 个原生 Android 视图树渲染测试）与截图（见 B）。
 
 ## B. 已测试通过
@@ -33,7 +33,7 @@
 | 视觉渲染 | `ScreenshotRenderTest` 12/12，覆盖浅色/深色/中文/阿拉伯 RTL/日文/德文/导入节点/Expanded Island；产物在 [screenshots/](screenshots/) |
 | Go 核心测试 | `go test ./...` 通过（WireGuard/MASQUE 核心未改） |
 | Debug 仪器测试源码编译 | `compileDebugAndroidTestKotlin` BUILD SUCCESSFUL（更新后的 `TunnelTest`，未在设备执行） |
-| Release 构建 | `assembleRelease` BUILD SUCCESSFUL；`aapt2` 版本 2.0.0/2000000；v2 签名验证通过；证书匹配 `signing-cert.sha256` |
+| Release 构建 | `assembleRelease` BUILD SUCCESSFUL；versionName 0.1.0 / versionCode 1；APK Signature Scheme v2 验证通过；证书匹配 `signing-cert.sha256` |
 | 35 个 JVM/Robolectric 测试 | 0 failure / 0 error |
 
 **注意**：Robolectric native graphics 提供的是真实 Android View 树的 Skia 绘制结果，但不是整机系统环境；不能替代真机/模拟器上的 WARP 端到端流量验证。
@@ -54,7 +54,7 @@
 | 真机上 WARP 各模式连接与切换动画表现 | **未验证**（代码路径保留，Go 核心未改） |
 | 真机 8,000 节点全量 UI 压力测试 | 仅验证 8,000 节点导入/仓库；列表已用 RecyclerView + 懒展开，但未在设备上以 8,000 条真实数据压测 |
 | 第三方节点切换真实结果 | 受 C 节阻塞 |
-| 2.0.x 自更新发布通道 | 当前仍检查上游 GitHub Release；2.0.0 的 versionCode 高于旧上游 v1.0.6，因此不会误推 v1。若自行发布 2.x 并启用自更新，需要把仓库地址/发布资产切到本地 2.x 的签名发布，并配置 `latest.json` |
+| 0.1.x 自更新发布通道 | 已改为本仓库（DYbaiyun/WarpGo）的 Release 与 `latest.json`；首次公开发布前，私有仓库的更新资产无法被未认证客户端读取 |
 | 无限限制模式 | 基线源码/APK 均不存在此功能；按用户“无限限制模式指的是你的预设模式，不用管”不处理 |
 | 真实第三方 Provider 账号页面 | 未实现；当前 UI 仅导入文件与展示“未接入 live adapter”，接入真实服务时再补账号管理 |
 | 8,000+ 实际在线节点覆盖 160+ 国家 | 未达到，且不得以地理目录冒充；属于 C 节 |
@@ -79,11 +79,11 @@
 | 软件在目标设备上正常运行 | **未验证**（仅有构建与 Robolectric 结果） |
 | 图标改为第三张图片 | 已完成：adaptive + legacy PNG + 应用内 logo 均由第三张图生成 |
 | 第一版功能真实保留、不是独立演示页 | 是：同一 Android 工程、同一包名、同一 Go 核心、Original `WarpManager`/`WarpVpnService`，新 UI 直接调用真实业务层 |
-| 备份 + Git 提交 | 基线提交 `951db2a`；基线 APK/源码 tar 在 `../backups/`；2.0 已在本机 Git 提交，未推送远端 |
+| 备份 + Git 提交 | 基线提交 `951db2a`；基线 APK/源码 tar 在 `../backups/`；0.1.0 已在本机 Git 提交，后续将先推送私有仓库 |
 
 ## F. 完成剩余项的最短路径
 
 1. 提供至少一个**有授权**的 Provider API 与凭据（目录、状态、配置、延迟）。
 2. 按 [06-provider-integration.md](06-provider-integration.md) 实现并注册 `NodeProviderAdapter`；如用自定义 WireGuard 对端，为现有 Go core 之外增加独立 Provider 隧道实现，不改 WARP 路径。
-3. 在真实 Android 设备/模拟器上运行 `app/src/androidTest/.../TunnelTest.kt` 与 CI `ci/device-test.sh`，补齐真机截图/日志。
-4. 用本地 v2 签名密钥配置 2.x 发布仓库（`latest.json`）后，应用内更新即可进入 2.x 通道。
+3. 在真实 Android 设备/模拟器上运行 `app/src/androidTest/.../TunnelTest.kt` 与 `ci/device-test.sh`，补齐真机截图/日志。
+4. 将本仓库转为公开并首次发布 `v0.1.0` 后，应用内更新走本仓库的 `latest.json` 通道。

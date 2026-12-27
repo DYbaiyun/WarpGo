@@ -211,7 +211,7 @@
     <string name="settings_language_title">Dil seçin</string>
     <string name="settings_theme_title">Tema seç</string>
     <string name="settings_about_title">WarpGo Hakkında</string>
-    <string name="settings_about_body">WarpGo 2.0, orijinal Cloudflare WARP tünellerini korur ve ayrı, sağlayıcıya hazır bir genel düğüm kataloğu ekler.</string>
+    <string name="settings_about_body">WarpGo, orijinal Cloudflare WARP tünellerini korur ve ayrı, sağlayıcıya hazır bir genel düğüm kataloğu ekler.</string>
     <string name="settings_about_geo">Ülke, bölge ve şehir adları GeoNames\'dan (CC BY 4.0) gelir. VPN sunucularını değil, yerleri tanımlarlar.</string>
     <string name="settings_about_core">WireGuard ve MASQUE motorları 1.0.6 sürümünden korunmuştur. Hiçbir trafik simüle edilmez.</string>
     <string name="settings_about_version">Sürüm %1$s (%2$d)</string>
