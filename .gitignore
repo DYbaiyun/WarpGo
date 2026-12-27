@@ -1,0 +1,26 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+local.properties
+app/build/
+build/
+
+# built by CI (gomobile bind) and local tools
+app/libs/
+core/*.aar
+core/*.exe
+
+# local build artifacts
+app/libs/warpcore.aar
+.gradle/
+build/
+app/build/
+local.properties
+secrets.env
